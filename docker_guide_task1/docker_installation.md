@@ -1,52 +1,59 @@
-## We are going to install Docker on a Linux system. Please ensure you have sudo privileges before proceeding.
+# Install Docker Engine on Ubuntu
 
-Install from Docker's official repository:
-```https://docs.docker.com/engine/install/```
+Use these steps on your own Ubuntu Linux machine or VM. They install Docker Engine from Docker's official APT repository. Do not run them on a Glynac server or another shared/production host.
 
-Install Linux packages for Docker from the official Docker repository. Follow the instructions for your specific Linux distribution (e.g., Ubuntu, Debian, CentOS, Fedora).
+If you use Docker Desktop or already have Docker Engine installed, start Docker and continue with the [main walkthrough](../README.md).
 
-Update your package index and install the required packages:
+## Install
 
-```bash 
+Update APT and install the tools needed to add Docker's repository:
+
+```bash
 sudo apt-get update
-sudo apt-get install docker-engine
-
+sudo apt-get install ca-certificates curl
 ```
-Now you can verify that Docker is installed correctly by running the following command:
+
+Create APT's keyring directory, download Docker's signing key, and allow APT to read it:
 
 ```bash
-docker --version
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
 ```
-Now that Docker is installed, you can start the Docker service and enable it to start on boot:
+
+Add Docker's repository for the Ubuntu release running on this machine:
 
 ```bash
-sudo systemctl start docker
-sudo systemctl enable docker
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}") stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
 ```
 
-Lets run a test Docker container to ensure everything is working correctly:
+Refresh the package index and install Docker Engine, its CLI, container runtime, and the Buildx and Compose plugins:
 
 ```bash
-sudo docker run -d --name test-container -p 8080:80 nginx:alpine
+sudo apt-get update
+sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 ```
 
-Check if the container is running:
+Start Docker now and configure it to start automatically on future boots:
 
 ```bash
-sudo docker ps
+sudo systemctl enable --now docker
 ```
-The output should show the test-container running. You can access the Nginx server by navigating to http://localhost:8080 in your web browser.
-Screenshot is added in : */screenshots/nginx_server.png*
 
-Now that Docker is installed and running, you can start using it to create and manage containers for your applications.
+## Verify the installation
 
-Lets clean up by stopping and removing the test container:
+Check the client and server versions:
 
 ```bash
-sudo docker stop test-container
-sudo docker rm test-container
+sudo docker version
 ```
 
-This concludes the Docker installation and basic usage guide. You can now explore more advanced Docker features and commands to manage your containers and images effectively.
+Run Docker's verification container:
 
+```bash
+sudo docker run --rm hello-world
+```
 
+The command downloads the `hello-world` image if necessary, runs its short-lived container, and should print `Hello from Docker!`. Docker removes the container after it exits because of `--rm`; the image stays downloaded.
+
+Continue with the [main Docker walkthrough](../README.md) to inspect images and containers, publish the Nginx port, pass an environment variable, and test named-volume persistence.
