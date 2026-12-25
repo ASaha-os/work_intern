@@ -102,7 +102,7 @@ Screenshots documenting the deployment and verification process are available in
 | [wordpress_admin.png](screenshots/wordpress_admin.png) | WordPress administrator login/dashboard. |
 | [wordpress_dashboard.png](screenshots/wordpress_dashboard.png) | WordPress dashboard interface. |
 | [wp_blogs.png](screenshots/wp_blogs.png) | Published blog posts. |
-| [wp_down.png](screenshots/wp_down.png) | Container shutdown/testing evidence. |
+| [wp_down.png](screenshots/wp_down.png) | Website down. |
 
 ## 7. Conclusion
 
