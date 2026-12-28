@@ -39,6 +39,16 @@ linux-system-administration/
     └── commands.md
 ```
 
+## One-Command Setup (Ubuntu)
+
+From the `linux_fundamentals_task3` directory, run:
+
+```bash
+bash setup.sh
+```
+
+The script installs Apache2, enables and starts the service, creates a test page at `http://localhost/task3-test/`, creates sample data in `~/important-data/`, and runs `filesys_bckup/backup.sh` to create a timestamped archive in `~/backups/`. It uses `sudo` for system changes and should be run as your regular user.
+
 ## Task 1: Filesystem Management and Backup Automation
 
 ### Objectives
@@ -169,6 +179,7 @@ Screenshots documenting the commands and results for the practical tasks:
 - `service_running.png` — Confirming the service is running.
 - `port80_binding_error.png` — The port 80 binding error during troubleshooting.
 - `active_process.png` — Viewing active processes.
+- `setup.sh .png` — Running the one-command setup script and confirming its results.
 
 All images are in the [`screenshots/`](screenshots/) folder.
 
