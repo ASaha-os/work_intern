@@ -22,8 +22,9 @@ The objective is to gain hands-on experience with essential Linux administration
 ```text
 linux-system-administration/
 │
-├── README.md
-│
+|──docs/
+|   └── commands.md
+|
 ├── filesys_bckup/
 │   ├── README.md
 │   ├── backup.sh
@@ -33,9 +34,11 @@ linux-system-administration/
 │   ├── runbook.md
 │ 
 |── screenshots/
-│── backup.sh
-└── docs/
-    └── commands.md
+|
+│── setup.sh
+|
+|── README.md
+
 ```
 
 ## One-Command Setup (Ubuntu)
