@@ -28,13 +28,12 @@ linux-system-administration/
 │   ├── README.md
 │   ├── backup.sh
 │   
-│
 ├── process_service/
 │   ├── README.md
 │   ├── runbook.md
 │ 
 |── screenshots/
-│
+│── backup.sh
 └── docs/
     └── commands.md
 ```
